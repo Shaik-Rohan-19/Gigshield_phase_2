@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GigShield Phase 2 — AI Income Protection</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d5c3a;--gm:#1a8a57;--gl:#e8f5ee;--gd:#073d27;--a:#f59e0b;--al:#fffbeb;--ad:#b45309;--r:#ef4444;--rl:#fef2f2;--rd:#b91c1c;--b:#3b82f6;--bl:#eff6ff;--bd:#1d4ed8;--p:#8b5cf6;--pl:#f5f3ff;--bg:#f0f4f8;--s:#ffffff;--s2:#f8fafc;--br:#e2e6ea;--t:#0f172a;--t2:#475569;--t3:#94a3b8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;font-size:14px;}
+.mono{font-family:'JetBrains Mono',monospace;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--br);border-radius:4px;}
+
+/* AUTH */
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#073d27 0%,#0d5c3a 50%,#1a8a57 100%);position:relative;overflow:hidden;}
+.auth-screen::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.auth-card{background:rgba(255,255,255,.97);border-radius:24px;width:440px;max-width:96vw;padding:36px;box-shadow:0 24px 80px rgba(0,0,0,.3);position:relative;z-index:1;}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.brand-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--g),var(--gm));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.brand-name{font-size:26px;font-weight:800;letter-spacing:-.5px;}
+.brand-sub{font-size:11px;color:var(--t3);padding-left:56px;margin-top:-4px;margin-bottom:26px;}
+.tabs{display:flex;background:var(--bg);border-radius:10px;padding:3px;margin-bottom:20px;}
+.tab{flex:1;padding:8px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;border-radius:8px;border:none;background:transparent;color:var(--t2);font-family:'Sora',sans-serif;transition:all .2s;}
+.tab.on{background:var(--s);color:var(--g);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.fg{margin-bottom:13px;}
+.fl{font-size:12px;font-weight:600;color:var(--t2);display:block;margin-bottom:5px;}
+.fi{width:100%;padding:10px 13px;border:1.5px solid var(--br);border-radius:8px;font-size:14px;font-family:'Sora',sans-serif;color:var(--t);background:var(--s);outline:none;transition:all .15s;}
+.fi:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(13,92,58,.1);}
+select.fi{cursor:pointer;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.role-tile{border:2px solid var(--br);border-radius:12px;padding:14px 12px;cursor:pointer;text-align:center;transition:all .2s;}
+.role-tile.on{border-color:var(--g);background:var(--gl);}
+.plan-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.plan-tile{border:2px solid var(--br);border-radius:12px;padding:12px 8px;cursor:pointer;text-align:center;transition:all .2s;position:relative;}
+.plan-tile.on{border-color:var(--g);background:var(--gl);}
+.plan-tile.rec::before{content:'Best';position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--g);color:white;font-size:9px;font-weight:700;padding:2px 8px;border-radius:8px;}
+.btn{padding:11px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:'Sora',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;}
+.btn-g{background:linear-gradient(135deg,var(--g),var(--gm));color:white;box-shadow:0 4px 12px rgba(13,92,58,.25);}
+.btn-g:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,92,58,.3);}
+.btn-s{background:var(--s);color:var(--t);border:1.5px solid var(--br);width:auto;}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:6px;width:auto;}
+.hint{text-align:center;font-size:11px;color:var(--t3);margin-top:12px;background:var(--bg);border-radius:8px;padding:8px;}
+
+/* SHELL */
+.shell{display:none;min-height:100vh;}
+.shell.on{display:block;}
+.bar{background:var(--s);border-bottom:1px solid var(--br);height:55px;display:flex;align-items:center;padding:0 20px;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.bar-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.3px;}
+.bar-logo-i{width:31px;height:31px;background:linear-gradient(135deg,var(--g),var(--gm));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.bnav{display:flex;gap:2px;margin-left:8px;}
+.nb{padding:7px 13px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--t2);font-family:'Sora',sans-serif;transition:all .15s;}
+.nb:hover{background:var(--bg);}
+.nb.on{background:var(--gl);color:var(--g);font-weight:600;}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.live-b{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--g);font-weight:600;background:var(--gl);padding:4px 10px;border-radius:20px;}
+.ldot{width:6px;height:6px;background:var(--gm);border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.upill{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:20px;padding:4px 12px 4px 4px;border:1px solid var(--br);}
+.uav{width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gm));color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.so{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--br);background:var(--s);color:var(--t2);font-family:'Sora',sans-serif;transition:all .15s;}
+.so:hover{background:var(--rl);color:var(--r);border-color:#fecaca;}
+.main{padding:24px 20px;max-width:1060px;margin:0 auto;}
+
+/* COMPONENTS */
+.card{background:var(--s);border-radius:16px;border:1px solid var(--br);overflow:hidden;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.ch{padding:16px 20px 13px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;}
+.ct{font-weight:700;font-size:15px;letter-spacing:-.2px;}
+.cs{font-size:11px;color:var(--t3);margin-top:2px;}
+.cb{padding:18px 20px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.stat{background:var(--s);border:1px solid var(--br);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .2s;}
+.stat:hover{transform:translateY(-2px);}
+.si{font-size:20px;margin-bottom:8px;}
+.sl{font-size:11px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.sv{font-size:26px;font-weight:800;letter-spacing:-.5px;}
+.sc{font-size:12px;margin-top:3px;font-weight:500;}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.bg{background:var(--gl);color:#073d27;}
+.ba{background:var(--al);color:var(--ad);}
+.br2{background:var(--rl);color:var(--rd);}
+.bb{background:var(--bl);color:var(--bd);}
+.bgr{background:var(--bg);color:var(--t2);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{text-align:left;padding:9px 14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);background:var(--s2);border-bottom:1px solid var(--br);}
+.tbl td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--br);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--s2);}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#073d27,#0d5c3a 50%,#1a8a57);border-radius:20px;padding:28px;color:white;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(13,92,58,.28);}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06);}
+.ha{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1px;}
+.hl{font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.hs{font-size:12px;opacity:.65;margin-top:6px;}
+.hp{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;margin-top:10px;}
+.pls{width:6px;height:6px;background:#6ee7a0;border-radius:50%;animation:blink 2s infinite;}
+.hbb{background:rgba(255,255,255,.2);border-radius:4px;height:6px;margin-top:14px;overflow:hidden;}
+.hbf{background:linear-gradient(90deg,#6ee7a0,#34d399);height:100%;border-radius:4px;transition:width 1s ease;}
+.htiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+.ht{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;}
+.htv{font-size:18px;font-weight:700;}
+.htl{font-size:10px;opacity:.65;margin-top:2px;}
+
+/* TRIGGERS */
+.tri{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--s2);border:1.5px solid var(--br);margin-bottom:8px;transition:all .2s;}
+.tri.crit{border-color:var(--r);background:var(--rl);animation:pc .5s ease;}
+@keyframes pc{0%,100%{transform:scale(1)}50%{transform:scale(1.005)}}
+.ti-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ti-n{font-weight:600;font-size:13px;}
+.ti-v{font-size:12px;color:var(--t2);margin-top:2px;}
+.ti-r{margin-left:auto;text-align:right;}
+.tb-bg{background:var(--br);border-radius:3px;height:4px;width:80px;overflow:hidden;margin-top:5px;}
+.tb-f{height:100%;border-radius:3px;transition:width .5s;}
+
+/* CLAIM STEPS */
+.cflow{display:flex;flex-direction:column;}
+.cstep{display:flex;gap:14px;padding-bottom:18px;position:relative;}
+.cstep::before{content:'';position:absolute;left:14px;top:30px;width:1.5px;height:calc(100% - 10px);background:var(--br);}
+.cstep:last-child::before{display:none;}
+.cdot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;z-index:1;transition:all .3s;}
+.cdot.run{background:var(--g);color:white;animation:b2 1s infinite;}
+@keyframes b2{0%,100%{opacity:1}50%{opacity:.4}}
+.cdot.ok{background:var(--gl);border:2px solid var(--g);color:var(--g);}
+.cdot.fail{background:var(--rl);border:2px solid var(--r);color:var(--r);}
+.cdot.wait{background:var(--s2);border:2px solid var(--br);color:var(--t3);}
+.cbody{flex:1;padding-top:3px;}
+.ctit{font-weight:600;font-size:13px;}
+.cdet{font-size:12px;color:var(--t2);margin-top:2px;line-height:1.5;}
+.ctim{font-size:10px;color:var(--t3);margin-top:3px;font-family:'JetBrains Mono',monospace;}
+
+/* ALERT */
+.abar{border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:14px;cursor:pointer;border:1.5px solid;transition:all .2s;}
+.abar.warn{background:var(--al);border-color:var(--a);}
+.abar.crit{background:var(--rl);border-color:var(--r);}
+
+/* WX */
+.wx{background:linear-gradient(135deg,#1e3a5f,#2563eb);border-radius:16px;padding:20px;color:white;margin-bottom:14px;box-shadow:0 6px 24px rgba(37,99,235,.2);}
+.wxt{font-size:46px;font-weight:800;line-height:1;letter-spacing:-2px;}
+.wxtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.wxtile{background:rgba(255,255,255,.13);border-radius:8px;padding:8px 10px;text-align:center;}
+.wxtv{font-weight:700;font-size:14px;}
+.wxtl{font-size:10px;opacity:.6;margin-top:1px;}
+
+/* ML PREMIUM */
+.ml-bd{background:var(--s2);border-radius:12px;padding:14px 16px;border:1px solid var(--br);}
+.ml-r{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--br);}
+.ml-r:last-child{border-bottom:none;}
+.ml-r.tot{font-weight:700;font-size:15px;padding-top:10px;margin-top:4px;border-top:2px solid var(--br);}
+
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.mo.on{display:flex;}
+.modal{background:var(--s);border-radius:24px;width:460px;max-width:94vw;box-shadow:0 24px 80px rgba(0,0,0,.2);animation:mpop .35s cubic-bezier(.34,1.56,.64,1);}
+@keyframes mpop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* TOAST */
+#tc{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none;}
+.toast{background:var(--s);border-radius:14px;padding:12px 14px;box-shadow:0 8px 32px rgba(0,0,0,.14);display:flex;align-items:flex-start;gap:10px;pointer-events:all;border-left:4px solid var(--g);transform:translateX(380px);opacity:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s;min-width:290px;cursor:pointer;position:relative;overflow:hidden;}
+.toast.on{transform:translateX(0);opacity:1;}
+.toast.off{transform:translateX(380px);opacity:0;transition:transform .25s ease,opacity .25s ease;}
+.toast.tw{border-left-color:var(--a);}
+.toast.te{border-left-color:var(--r);}
+.toast.ti{border-left-color:var(--b);}
+.tic{font-size:18px;flex-shrink:0;}
+.tt{font-weight:700;font-size:12px;margin-bottom:2px;}
+.tm{font-size:11px;color:var(--t2);line-height:1.4;}
+.tprog{position:absolute;bottom:0;left:0;height:2px;border-radius:0;animation:tprog 5s linear forwards;}
+@keyframes tprog{from{width:100%}to{width:0}}
+
+/* ACTION BTNS */
+.ab{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;border:none;cursor:pointer;font-family:'Sora',sans-serif;}
+.abg{background:var(--gl);color:#073d27;}
+.abr{background:var(--rl);color:var(--rd);}
+.abb{background:var(--bl);color:var(--bd);}
+.aba{background:var(--al);color:var(--ad);}
+.zone-bar{background:var(--s2);border-radius:10px;padding:11px 13px;border:1px solid var(--br);margin-bottom:8px;}
+.zbb{background:var(--br);border-radius:3px;height:5px;margin-top:7px;overflow:hidden;}
+.zbf{height:100%;border-radius:3px;}
+.fi-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--br);}
+.fi-item:last-child{border-bottom:none;}
+.fav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;}
+</style>
+</head>
+<body>
+<div id="tc"></div>
+
+<!-- PAYOUT MODAL -->
+<div class="mo" id="mo-pay">
+  <div class="modal">
+    <div style="padding:32px 24px;text-align:center;">
+      <div style="font-size:50px;margin-bottom:10px;">🎉</div>
+      <div style="font-size:54px;font-weight:800;color:var(--g);letter-spacing:-2px;animation:mpop .5s cubic-bezier(.34,1.56,.64,1);" id="mo-amt">₹350</div>
+      <div style="font-size:16px;font-weight:700;margin:10px 0 4px;">Payout Approved!</div>
+      <div style="font-size:13px;color:var(--t2);" id="mo-upi">Credited to ravi.kumar@oksbi</div>
+      <div style="font-size:11px;color:var(--t3);margin-top:3px;" id="mo-type">Rain Protection · Auto-approved · Score: 0.12</div>
+      <div style="margin-top:18px;background:var(--gl);border-radius:12px;padding:14px;">
+        <div style="font-size:12px;color:var(--g);font-weight:600;">Weekly balance update</div>
+        <div style="font-size:20px;font-weight:700;margin-top:4px;" id="mo-bal">₹700 / ₹1,400 claimed</div>
+        <div style="background:var(--br);border-radius:4px;height:5px;margin-top:8px;overflow:hidden;">
+          <div style="background:linear-gradient(90deg,#6ee7a0,#34d399);width:50%;height:100%;border-radius:4px;" id="mo-bar"></div>
+        </div>
+      </div>
+      <button class="btn btn-g" style="margin-top:18px;max-width:200px;" onclick="closeModal()">Done ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="auth" class="auth-screen">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-icon">🛡</div>
+      <div class="brand-name">GigShield</div>
+    </div>
+    <div class="brand-sub">Phase 2 · Cloud-4C · Koneru Lakshmaiah University</div>
+    <div class="tabs">
+      <button class="tab on" onclick="switchTab('login',this)">Sign In</button>
+      <button class="tab" onclick="switchTab('signup',this)">Register</button>
+    </div>
+    <div id="f-login">
+      <div class="fg"><label class="fl">Email / Phone</label><input class="fi" id="li" value="ravi@gigshield.in"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="lp" value="ravi123"></div>
+      <button class="btn btn-g" onclick="doLogin()">Sign In →</button>
+      <div class="hint">Worker: <b>ravi@gigshield.in</b> / ravi123 &nbsp;|&nbsp; Admin: <b>admin@gigshield.in</b> / admin123</div>
+    </div>
+    <div id="f-signup" style="display:none;">
+      <div id="rs1">
+        <div style="font-weight:700;font-size:14px;margin-bottom:12px;">Step 1 of 4 — Role & Basic Info</div>
+        <div class="role-grid">
+          <div class="role-tile on" id="rt-u" onclick="pickRole('user')"><div style="font-size:22px;margin-bottom:5px;">🛵</div><div style="font-weight:700;font-size:13px;">Delivery Partner</div><div style="font-size:10px;color:var(--t2);margin-top:2px;">Protect your income</div></div>
+          <div class="role-tile" id="rt-a" onclick="pickRole('admin')"><div style="font-size:22px;margin-bottom:5px;">🏢</div><div style="font-weight:700;font-size:13px;">Admin / Insurer</div><div style="font-size:10px;color:var(--t2);margin-top:2px;">Manage platform</div></div>
+        </div>
+        <div class="fg"><label class="fl">Full Name</label><input class="fi" id="sn" placeholder="Your full name"></div>
+        <div class="fg"><label class="fl">Phone</label><input class="fi" id="sph" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" id="se" placeholder="your@email.com"></div>
+        <button class="btn btn-g" onclick="regStep(1)">Continue →</button>
+      </div>
+      <div id="rs2" style="display:none;">
+        <div style="font-weight:700;font-size:14px;margin-bottom:12px;">Step 2 of 4 — Work Details</div>
+        <div id="wf">
+          <div class="fg"><label class="fl">Platform</label><select class="fi" id="spl"><option>Swiggy</option><option>Zomato</option><option>Both</option></select></div>
+          <div class="fg"><label class="fl">Zone</label><select class="fi" id="sz"><option>Kukatpally, Hyderabad</option><option>Ameerpet, Hyderabad</option><option>Secunderabad, Hyderabad</option><option>Koramangala, Bengaluru</option><option>Andheri, Mumbai</option></select></div>
+          <div class="fg"><label class="fl">Working Hours</label><select class="fi" id="sh"><option>Morning (6AM–12PM)</option><option selected>Afternoon+Evening (12PM–10PM)</option><option>Night (6PM–2AM)</option></select></div>
+        </div>
+        <div id="af" style="display:none;">
+          <div class="fg"><label class="fl">Admin Code</label><input class="fi" id="sc" placeholder="Code"></div>
+          <div style="font-size:11px;color:var(--t3);margin-bottom:12px;">Demo code: <b>ADMIN2026</b></div>
+        </div>
+        <button class="btn btn-g" onclick="regStep(2)">Continue →</button>
+      </div>
+      <div id="rs3" style="display:none;">
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Step 3 of 4 — Choose Plan</div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:12px;">ML model recommends <b>Standard</b> for your zone risk score</div>
+        <div class="plan-g3">
+          <div class="plan-tile" id="pt-b" onclick="pickPlan('Basic')"><div style="font-weight:700;">Basic</div><div style="font-size:20px;font-weight:800;color:var(--g);">₹29</div><div style="font-size:10px;color:var(--t2);">Up to ₹700/wk</div></div>
+          <div class="plan-tile on rec" id="pt-s" onclick="pickPlan('Standard')"><div style="font-weight:700;">Standard</div><div style="font-size:20px;font-weight:800;color:var(--g);">₹49</div><div style="font-size:10px;color:var(--t2);">Up to ₹1,400/wk</div></div>
+          <div class="plan-tile" id="pt-p" onclick="pickPlan('Premium')"><div style="font-weight:700;">Premium</div><div style="font-size:20px;font-weight:800;color:var(--g);">₹79</div><div style="font-size:10px;color:var(--t2);">Up to ₹2,500/wk</div></div>
+        </div>
+        <div style="background:var(--gl);border-radius:10px;padding:11px 13px;margin-bottom:12px;">
+          <div style="font-size:11px;color:var(--g);font-weight:600;">Your ML-calculated premium</div>
+          <div style="font-size:22px;font-weight:800;" id="reg-pm">₹60/week</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:2px;" id="reg-pm-note">Base ₹49 + zone +₹8 + seasonal +₹5 + forecast +₹4 − discount −₹6</div>
+        </div>
+        <button class="btn btn-g" onclick="regStep(3)">Continue →</button>
+      </div>
+      <div id="rs4" style="display:none;">
+        <div style="font-weight:700;font-size:14px;margin-bottom:12px;">Step 4 of 4 — Set Password & Activate</div>
+        <div class="fg"><label class="fl">UPI ID</label><input class="fi" id="supi" placeholder="yourname@oksbi"></div>
+        <div class="fg"><label class="fl">Create Password</label><input class="fi" type="password" id="spw" placeholder="Min 6 characters"></div>
+        <button class="btn btn-g" onclick="doSignup()">🛡️ Activate Coverage</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app" class="shell">
+  <div class="bar">
+    <div class="bar-logo"><div class="bar-logo-i">🛡</div>GigShield</div>
+    <div class="bnav" id="bnav"></div>
+    <div class="bar-r">
+      <div class="live-b"><div class="ldot"></div>Live</div>
+      <div class="upill">
+        <div class="uav" id="uav">RK</div>
+        <div><div style="font-size:13px;font-weight:600;" id="uname">Ravi Kumar</div><div style="font-size:10px;color:var(--t3);" id="urole">Delivery Partner</div></div>
+      </div>
+      <button class="so" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+  <div class="main" id="main"></div>
+</div>
+
+<script>
+// STATE
+let U=null, selRole='user', selPlan='Standard', trigBreached=false, curEv='', curPay=0, trigTimer=null;
+const USERS={'ravi@gigshield.in':{id:'U001',name:'Ravi Kumar',email:'ravi@gigshield.in',role:'user',plan:'Standard',zone:'Kukatpally, Hyderabad',platform:'Swiggy',hours:'Afternoon+Evening',upi:'ravi.kumar@oksbi',premium:60,maxPayout:1400,claimed:700,initials:'RK',claimCount:4,totalPaid:4830,joinDate:'2024-02-03',active:true},'admin@gigshield.in':{id:'A001',name:'Preethi Sharma',email:'admin@gigshield.in',role:'admin',initials:'PS',active:true}};
+let TS={rain:{val:12,thresh:35,unit:'mm/hr',pct:34,color:'#3b82f6',icon:'🌧️',name:'Heavy Rainfall',src:'OpenWeatherMap + IMD',payout:350},temp:{val:36,thresh:42,unit:'°C',pct:60,color:'#f59e0b',icon:'🌡️',name:'Extreme Heat',src:'IMD Heat Watch',payout:240},aqi:{val:142,thresh:300,unit:'',pct:47,color:'#22c55e',icon:'💨',name:'Severe AQI',src:'CPCB api.data.gov.in',payout:200},flood:{val:0,thresh:1,unit:'',pct:0,color:'#6366f1',icon:'🌊',name:'Flood Advisory',src:'IMD Flood Watch',payout:450},bandh:{val:0,thresh:1,unit:'',pct:0,color:'#8b5cf6',icon:'📵',name:'Curfew / Bandh',src:'Govt Alerts + NewsAPI',payout:500}};
+const WRK=[{id:'U001',name:'Ravi Kumar',zone:'Kukatpally',plan:'Standard',premium:60,status:'Active',claims:4,payout:4830,risk:'High'},{id:'U002',name:'Suresh Babu',zone:'Ameerpet',plan:'Basic',premium:32,status:'Active',claims:2,payout:1200,risk:'Medium'},{id:'U003',name:'Kavitha M.',zone:'Koramangala',plan:'Premium',premium:88,status:'Active',claims:6,payout:8200,risk:'High'},{id:'U004',name:'Arjun Singh',zone:'Secunderabad',plan:'Standard',premium:55,status:'Paused',claims:1,payout:350,risk:'Medium'},{id:'U005',name:'Neha Patel',zone:'Banjara Hills',plan:'Basic',premium:29,status:'Active',claims:0,payout:0,risk:'Low'}];
+const CLMS=[{id:'CL-0312',uid:'U001',user:'Ravi Kumar',trigger:'🌧️ Rain (62mm/hr)',zone:'Kukatpally',date:'Mar 14',payout:350,fraud:0.12,status:'Paid',auto:true},{id:'CL-0308',uid:'U003',user:'Kavitha M.',trigger:'🌧️ Rain (48mm/hr)',zone:'Koramangala',date:'Mar 11',payout:350,fraud:0.09,status:'Paid',auto:true},{id:'CL-0301',uid:'U001',user:'Ravi Kumar',trigger:'📵 Bandh',zone:'All Zones',date:'Mar 6',payout:500,fraud:0.05,status:'Paid',auto:true},{id:'CL-0294',uid:'U002',user:'Suresh Babu',trigger:'🌡️ Heat (43°C)',zone:'Ameerpet',date:'Feb 28',payout:240,fraud:0.18,status:'Paid',auto:true},{id:'CL-0289',uid:'U003',user:'Kavitha M.',trigger:'🌊 Flood',zone:'Koramangala',date:'Feb 23',payout:450,fraud:0.11,status:'Paid',auto:true},{id:'CL-0271',uid:'U001',user:'Ravi Kumar',trigger:'🌧️ Rain (55mm/hr)',zone:'Kukatpally',date:'Feb 15',payout:350,fraud:0.38,status:'Review',auto:false}];
+
+function mlPremium(zone,plan,month,hist){
+  const b={Basic:29,Standard:49,Premium:79}[plan]||49;
+  const zr={'Kukatpally':8,'Ameerpet':5,'Secunderabad':4,'Koramangala':7,'Andheri':9,'Banjara Hills':-2}[zone?.split(',')[0]]||3;
+  const sea=[6,7,8,9].includes(month)?5:0;
+  const fcast=Math.round(Math.random()*5)+2;
+  const disc=Math.min(8,Math.floor((hist||0)/4))*-1;
+  return{base:b,zr,sea,fcast,disc,total:Math.max(b,b+zr+sea+fcast+disc)};
+}
+
+// AUTH
+function switchTab(t,btn){document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('f-login').style.display=t==='login'?'block':'none';document.getElementById('f-signup').style.display=t==='signup'?'block':'none';}
+function pickRole(r){selRole=r;document.getElementById('rt-u').classList.toggle('on',r==='user');document.getElementById('rt-a').classList.toggle('on',r==='admin');document.getElementById('wf').style.display=r==='user'?'block':'none';document.getElementById('af').style.display=r==='admin'?'block':'none';}
+function pickPlan(p){selPlan=p;['b','s','p'].forEach((k,i)=>{const el=document.getElementById('pt-'+k);if(el)el.classList.toggle('on',['Basic','Standard','Premium'][i]===p);});const z=document.getElementById('sz')?.value?.split(',')[0]||'Kukatpally';const pm=mlPremium(z,p,new Date().getMonth()+1,0);if(document.getElementById('reg-pm'))document.getElementById('reg-pm').textContent='₹'+pm.total+'/week';}
+function regStep(s){
+  if(s===1){const n=document.getElementById('sn').value.trim(),e=document.getElementById('se').value.trim();if(!n||!e){toast('e','Required','Fill in name and email','⚠️');return;}document.getElementById('rs1').style.display='none';document.getElementById('rs2').style.display='block';toast('s','Step 1 done','','✅');}
+  else if(s===2){if(selRole==='admin'&&document.getElementById('sc').value!=='ADMIN2026'){toast('e','Wrong code','Use ADMIN2026','🚫');return;}document.getElementById('rs2').style.display='none';document.getElementById('rs3').style.display='block';pickPlan('Standard');toast('s','Step 2 done','','✅');}
+  else if(s===3){document.getElementById('rs3').style.display='none';document.getElementById('rs4').style.display='block';toast('s','Plan selected','','✅');}
+}
+function doLogin(){const id=document.getElementById('li').value.trim(),pw=document.getElementById('lp').value;const u=USERS[id];if(!u||pw!==(id==='ravi@gigshield.in'?'ravi123':'admin123')){toast('e','Failed','Wrong credentials','❌');return;}launch(u);}
+function doSignup(){const n=document.getElementById('sn').value.trim(),e=document.getElementById('se').value.trim(),pw=document.getElementById('spw').value;if(!pw){toast('e','Required','Set a password','⚠️');return;}const init=n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();const z=selRole==='user'?(document.getElementById('sz')?.value||'Kukatpally, Hyderabad'):'';const pm=mlPremium(z.split(',')[0],selPlan,new Date().getMonth()+1,0);const nu={id:'U0'+(Object.keys(USERS).length+1),name:n,email:e,role:selRole,initials:init,active:true,joinDate:new Date().toISOString().slice(0,10),...(selRole==='user'?{plan:selPlan,zone:z,platform:document.getElementById('spl')?.value||'Swiggy',hours:document.getElementById('sh')?.value||'Afternoon+Evening',upi:document.getElementById('supi')?.value||e.split('@')[0]+'@oksbi',premium:pm.total,maxPayout:{Basic:700,Standard:1400,Premium:2500}[selPlan],claimed:0,claimCount:0,totalPaid:0}:{})};USERS[e]=nu;toast('s','Welcome, '+n.split(' ')[0]+'!','Account created 🎉','🛡️');setTimeout(()=>launch(nu),1000);}
+function launch(u){U=u;document.getElementById('auth').style.display='none';document.getElementById('app').classList.add('on');document.getElementById('uav').textContent=u.initials;document.getElementById('uname').textContent=u.name;document.getElementById('urole').textContent=u.role==='admin'?'Admin / Insurer':'Delivery Partner';buildNav();startEngine();setTimeout(()=>toast('s','Welcome back!',u.role==='admin'?'Admin dashboard loaded':'Coverage is active 🛡️','👋'),500);}
+function logout(){U=null;clearInterval(trigTimer);document.getElementById('app').classList.remove('on');document.getElementById('auth').style.display='flex';toast('i','Signed out','','👋');}
+
+// NAV
+const UNAV=[{id:'dash',l:'Dashboard'},{id:'policy',l:'My Policy'},{id:'premium',l:'ML Premium'},{id:'claim',l:'Request Claim'},{id:'myclms',l:'My Claims'}];
+const ANAV=[{id:'overview',l:'Overview'},{id:'workers',l:'Workers'},{id:'allclms',l:'All Claims'},{id:'triggers',l:'Triggers'},{id:'fraud',l:'Fraud'},{id:'zones',l:'Zones'}];
+function buildNav(){const nav=U.role==='admin'?ANAV:UNAV;const c=document.getElementById('bnav');c.innerHTML='';nav.forEach((item,i)=>{const b=document.createElement('button');b.className='nb'+(i===0?' on':'');b.textContent=item.l;b.onclick=()=>showPage(item.id,b);c.appendChild(b);});showPage(nav[0].id,c.firstChild);}
+function showPage(id,btn){document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');const m=document.getElementById('main');m.innerHTML='';const p=document.createElement('div');m.appendChild(p);({dash:buildDash,policy:buildPolicy,premium:buildPremium,claim:buildClaim,myclms:buildMyClaims,overview:buildOverview,workers:buildWorkers,allclms:buildAllClms,triggers:buildTriggers,fraud:buildFraud,zones:buildZones})[id]?.(p);}
+
+// TRIGGER ENGINE
+function startEngine(){clearInterval(trigTimer);trigTimer=setInterval(()=>{TS.rain.val=Math.max(5,Math.min(68,TS.rain.val+(Math.random()-.38)*5));TS.temp.val=Math.max(30,Math.min(46,TS.temp.val+(Math.random()-.5)*1.5));TS.aqi.val=Math.max(80,Math.min(320,TS.aqi.val+(Math.random()-.5)*18));TS.rain.pct=Math.min(105,Math.round((TS.rain.val/TS.rain.thresh)*100));TS.temp.pct=Math.min(105,Math.round((TS.temp.val/TS.temp.thresh)*100));TS.aqi.pct=Math.min(105,Math.round((TS.aqi.val/TS.aqi.thresh)*100));const rB=TS.rain.val>=TS.rain.thresh,hB=TS.temp.val>=TS.temp.thresh,aB=TS.aqi.val>=TS.aqi.thresh;if((rB||hB||aB)&&!trigBreached){trigBreached=true;if(rB){curEv='Rain';curPay=TS.rain.payout;}else if(hB){curEv='Heat';curPay=TS.temp.payout;}else{curEv='AQI';curPay=TS.aqi.payout;}toast('w','⚡ Alert!',curEv+' threshold breached — check your claim page','🌧️');}else if(!rB&&!hB&&!aB)trigBreached=false;const td=document.getElementById('td');if(td)renderTrigs(td);},10000);}
+function renderTrigs(c){c.innerHTML='';Object.values(TS).forEach(t=>{const pct=Math.min(100,t.pct||0),over=pct>=100;const d=document.createElement('div');d.className='tri'+(over?' crit':'');d.innerHTML=`<div class="ti-ic" style="background:${over?'#fef2f2':'#f8fafc'};">${t.icon}</div><div style="flex:1;"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="ti-n">${t.name}</span><span class="badge ${over?'br2':'bgr'}">${t.val?Math.round(t.val)+t.unit:'None'}${over?' ⚠️':''}</span></div><div style="font-size:10px;color:var(--t3);margin-top:1px;">${t.src}</div><div class="tb-bg"><div class="tb-f" style="width:${pct}%;background:${over?'#ef4444':t.color};"></div></div><div style="font-size:10px;color:var(--t3);margin-top:2px;">Threshold: ${t.thresh}${t.unit}${over?' — <b style="color:var(--r)">EXCEEDED</b>':''}</div></div>`;c.appendChild(d);});}
+
+// USER PAGES
+function buildDash(p){const u=U;const pm=mlPremium(u.zone?.split(',')[0],u.plan,new Date().getMonth()+1,u.claimCount||0);const pct=Math.round(((u.claimed||0)/u.maxPayout)*100)||50;p.innerHTML=`${trigBreached?`<div class="abar crit" onclick="showPage('claim',null)"><span style="font-size:20px;">🚨</span><div style="flex:1;"><div style="font-weight:700;font-size:14px;color:var(--rd);">${curEv} detected in ${u.zone}</div><div style="font-size:12px;color:var(--r);margin-top:2px;">Estimated ₹${curPay} payout eligible — tap to verify</div></div><span class="badge br2">Alert</span></div>`:''}<div class="hero"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><div class="hl">This week's coverage</div><div class="ha">₹${u.maxPayout?.toLocaleString()}</div><div class="hs">${u.plan} Plan · ₹${pm.total}/week · Auto-deducted every Monday</div><div class="hp"><div class="pls"></div>POLICY ACTIVE</div></div><div style="text-align:right;font-size:11px;opacity:.65;">Renews Monday<br><br><span style="font-size:14px;font-weight:700;opacity:1;">${u.claimCount||0} claims paid</span></div></div><div style="margin-top:14px;"><div style="display:flex;justify-content:space-between;font-size:11px;opacity:.7;margin-bottom:5px;"><span>₹${(u.claimed||0).toLocaleString()} claimed</span><span>₹${(u.maxPayout-(u.claimed||0)).toLocaleString()} remaining</span></div><div class="hbb"><div class="hbf" style="width:${pct}%;"></div></div></div><div class="htiles"><div class="ht"><div class="htv">₹${(u.totalPaid||0).toLocaleString()}</div><div class="htl">Total protected</div></div><div class="ht"><div class="htv">${u.claimCount||0}</div><div class="htl">Claims paid</div></div><div class="ht"><div class="htv">~1.4h</div><div class="htl">Avg payout time</div></div></div></div><div class="g2"><div class="card"><div class="ch"><div><div class="ct">Live Trigger Status</div><div class="cs">5 APIs · Auto-monitoring · ${trigBreached?'⚠️ Alert':'All clear'}</div></div><span class="badge ${trigBreached?'br2':'bg'}">${trigBreached?'Alert':'Clear'}</span></div><div class="cb"><div id="td"></div></div></div><div><div class="card"><div class="ch"><div class="ct">ML Premium Breakdown</div><div class="cs">Recalculated every Monday 6 AM</div></div><div class="cb"><div class="ml-bd">${[['Base ('+u.plan+')',pm.base,0],['Zone risk — '+u.zone?.split(',')[0],pm.zr,1],['Seasonal monsoon',pm.sea,1],['7-day forecast',pm.fcast,1],['No-claim discount',pm.disc,0]].map(([k,v,pos])=>`<div class="ml-r"><span style="color:var(--t2);">${k}</span><span style="font-weight:600;color:${v>0&&pos?'var(--r)':v<0?'var(--g)':'var(--t)'};">${v>0&&pos?'+':''}₹${Math.abs(v)}</span></div>`).join('')}<div class="ml-r tot"><span>Weekly premium</span><span style="color:var(--g);">₹${pm.total}/week</span></div></div></div></div><div class="card"><div class="ch"><div class="ct">Recent Payouts</div></div><table class="tbl"><tr><th>Event</th><th>Date</th><th>Amount</th><th>Status</th></tr>${CLMS.filter(c=>c.uid===u.id).slice(0,3).map(c=>`<tr><td>${c.trigger}</td><td style="color:var(--t2);">${c.date}</td><td style="font-weight:700;color:var(--g);">₹${c.payout}</td><td><span class="badge ${c.status==='Paid'?'bg':c.status==='Review'?'ba':'br2'}">${c.status==='Paid'?'✓ Paid':c.status}</span></td></tr>`).join('')}</table></div></div></div>`;renderTrigs(document.getElementById('td'));}
+
+function buildPolicy(p){const u=U;p.innerHTML=`<div class="g2"><div><div class="card"><div class="cb" style="text-align:center;padding:24px;"><div style="font-size:36px;margin-bottom:8px;">🛡️</div><div style="font-size:21px;font-weight:800;">${u.plan} Plan</div><div style="margin:8px 0;"><span class="badge bg">● Active</span></div><div style="font-size:34px;font-weight:800;color:var(--g);letter-spacing:-1px;">₹${u.premium}<span style="font-size:15px;font-weight:400;color:var(--t3);">/week</span></div><div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;"><button class="btn btn-s btn-sm" onclick="toast('i','Paused','Coverage paused. Resumes next Monday.','⏸️')">⏸ Pause Week</button><button class="btn btn-s btn-sm" style="background:var(--al);color:var(--ad);border-color:#fde68a;" onclick="showPage('premium',null)">📊 ML Pricing</button></div></div><div style="border-top:1px solid var(--br);">${[['Policy ID','GS-2024-'+u.id],['Plan',u.plan],['Max weekly payout','₹'+u.maxPayout?.toLocaleString()],['Platform',u.platform||'Swiggy'],['Zone',u.zone],['UPI AutoPay',u.upi],['Member since',u.joinDate],['Next renewal','Next Monday']].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--s2);font-size:13px;"><span style="color:var(--t2);">${k}</span><span style="font-weight:600;">${v}</span></div>`).join('')}</div></div></div><div><div class="card"><div class="ch"><div class="ct">What's Covered</div><div class="cs">5 parametric triggers</div></div><div class="cb">${Object.values(TS).map(t=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--s2);"><div style="width:36px;height:36px;border-radius:9px;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">${t.icon}</div><div style="flex:1;"><div style="font-weight:600;font-size:13px;">${t.name}</div><div style="font-size:11px;color:var(--t2);">${t.src}</div></div><span style="font-weight:700;color:var(--g);">₹${t.payout}/event</span></div>`).join('')}</div></div><div class="card"><div class="ch"><div class="ct">Upgrade Plan</div></div><div class="cb"><div class="plan-g3">${[['Basic','₹29','₹700'],['Standard','₹49','₹1,400'],['Premium','₹79','₹2,500']].map(([n,pr,mx])=>`<div class="plan-tile ${n===u.plan?'on':''}" onclick="upgPlan('${n}')"><div style="font-weight:700;">${n}</div><div style="font-size:19px;font-weight:800;color:var(--g);">${pr}</div><div style="font-size:10px;color:var(--t2);">${mx}/wk</div></div>`).join('')}</div></div></div></div></div>`;}
+function upgPlan(p){if(p===U.plan){toast('i','Same plan','You are already on '+p,'ℹ️');return;}U.plan=p;U.maxPayout={Basic:700,Standard:1400,Premium:2500}[p];toast('s','Plan upgraded!','Now on '+p+'. Effective next Monday.','📋');buildPolicy(document.getElementById('main').firstChild);}
+
+function buildPremium(p){const u=U;const pm=mlPremium(u.zone?.split(',')[0]||'Kukatpally',u.plan,new Date().getMonth()+1,u.claimCount||0);const factors=[{n:'Zone flood/waterlogging history',v:pm.zr,max:15,d:'Kukatpally: 8 flood events in 2 years'},{n:'Seasonal monsoon risk',v:pm.sea,max:10,d:'July = peak monsoon in Hyderabad'},{n:'7-day IMD forecast',v:pm.fcast,max:8,d:'3 heavy rain days predicted'},{n:'City AQI rolling average',v:2,max:6,d:'AQI 142 — stable this week'},{n:'No-claim discount',v:Math.abs(pm.disc),max:8,d:(u.claimCount||0)+' claims in last 90 days'}];p.innerHTML=`<div class="g2"><div class="card"><div class="ch"><div><div class="ct">ML Premium Engine</div><div class="cs">XGBoost regression · Recalculated every Monday 6 AM</div></div></div><div class="cb"><div style="text-align:center;margin-bottom:20px;"><div style="font-size:50px;font-weight:800;color:var(--g);letter-spacing:-2px;">₹${pm.total}</div><div style="font-size:13px;color:var(--t2);">Your premium this week</div><div style="font-size:11px;color:var(--t3);margin-top:3px;">Zone: ${u.zone?.split(',')[0]} · Plan: ${u.plan}</div></div><div class="ml-bd" style="margin-bottom:14px;">${[['Base ('+u.plan+')',pm.base,0],['Zone risk',pm.zr,1],['Seasonal',pm.sea,1],['7-day forecast',pm.fcast,1],['No-claim discount',pm.disc,0]].map(([k,v,pos])=>`<div class="ml-r"><span style="color:var(--t2);">${k}</span><span style="font-weight:600;color:${v>0&&pos?'var(--r)':v<0?'var(--g)':'var(--t)'};">${v>0&&pos?'+':''}₹${Math.abs(v)}</span></div>`).join('')}<div class="ml-r tot"><span>Weekly premium</span><span style="color:var(--g);">₹${pm.total}/week</span></div></div><div style="background:var(--gl);border-radius:10px;padding:12px 13px;font-size:12px;color:var(--t2);line-height:1.6;"><b>How it works:</b> Every Monday our XGBoost model pulls live data from IMD, CPCB, and your claim history. Workers in low-risk zones pay less. No-claim streaks earn discounts.</div></div></div><div class="card"><div class="ch"><div><div class="ct">Factor Analysis</div><div class="cs">What's driving your premium</div></div></div><div class="cb">${factors.map(f=>`<div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:500;">${f.n}</span><span style="font-weight:700;color:var(--g);">₹${f.v}</span></div><div style="background:var(--br);border-radius:4px;height:5px;overflow:hidden;margin-bottom:3px;"><div style="background:var(--gm);height:100%;width:${Math.round((f.v/f.max)*100)}%;border-radius:4px;transition:width 1s ease;"></div></div><div style="font-size:10px;color:var(--t3);">${f.d}</div></div>`).join('')}<div style="background:var(--bl);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--bd);margin-top:4px;"><b>Tip:</b> Maintain 4 clean weeks to earn ₹2 extra discount. Move to Banjara Hills to save ₹${pm.zr+2}/week.</div></div></div></div>`;}
+
+function buildClaim(p){const u=U;p.innerHTML=`<div class="card"><div class="ch"><div><div class="ct">Zero-Touch Claim Request</div><div class="cs">Send request → system auto-verifies all 5 triggers → UPI payout if eligible</div></div><div class="live-b"><div class="ldot"></div>Auto-monitoring</div></div><div class="cb"><div class="wx"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><div style="font-size:11px;opacity:.6;text-transform:uppercase;margin-bottom:3px;">${u.zone} · Live</div><div class="wxt">${Math.round(TS.temp.val)}°C</div><div style="font-size:13px;opacity:.7;margin-top:3px;">${trigBreached?'⚠️ Disruption Active':'All APIs connected · Monitoring 24/7'}</div></div><div style="font-size:42px;">${trigBreached?'⛈️':'🌦️'}</div></div><div class="wxtiles"><div class="wxtile"><div class="wxtv">${Math.round(TS.rain.val)}mm</div><div class="wxtl">Rain/hr</div></div><div class="wxtile"><div class="wxtv">${Math.round(TS.aqi.val)}</div><div class="wxtl">AQI</div></div><div class="wxtile"><div class="wxtv">${trigBreached?'⚠️ Active':'Clear'}</div><div class="wxtl">Alert Status</div></div></div></div><div style="background:var(--s2);border-radius:12px;padding:14px;margin-bottom:14px;"><div style="font-weight:700;font-size:13px;margin-bottom:10px;">Live Trigger Readings</div><div id="ct"></div></div><div id="ca">${trigBreached?`<div style="background:var(--rl);border:1.5px solid var(--r);border-radius:12px;padding:18px;text-align:center;"><div style="font-size:28px;margin-bottom:8px;">⚠️</div><div style="font-weight:800;font-size:16px;color:var(--rd);">${curEv} disruption in your zone</div><div style="font-size:13px;color:var(--r);margin:6px 0 14px;">Estimated payout: ₹${curPay} · Click to start verification</div><button class="btn btn-g" style="max-width:280px;" onclick="runClaim(true)">📋 Send Claim Request</button></div>`:`<div style="background:var(--s2);border:1.5px solid var(--br);border-radius:12px;padding:18px;text-align:center;"><div style="font-size:28px;margin-bottom:8px;">✅</div><div style="font-weight:700;font-size:14px;">No active disruptions detected</div><div style="font-size:13px;color:var(--t2);margin:6px 0 14px;">All triggers below threshold. You can still send a manual check — system will monitor and notify you automatically.</div><button class="btn btn-s" style="max-width:280px;" onclick="runClaim(false)">🔍 Send Manual Check</button></div>`}</div><div id="cf" style="display:none;"><div style="font-weight:700;font-size:14px;margin-bottom:14px;">🤖 Automated Verification Pipeline...</div><div class="cflow" id="csteps"></div><div id="cres"></div></div></div></div>`;renderTrigs(document.getElementById('ct'));}
+
+const CSTEPS=[{t:'Request received',d:'Claim logged. Starting 5-API automated pipeline...'},{t:'Polling OpenWeatherMap + IMD',d:'Fetching real-time rainfall data for your zone...'},{t:'Checking CPCB AQI + IMD Heat Watch',d:'Verifying air quality and temperature thresholds...'},{t:'Cross-validating platform data',d:'Swiggy order volume in zone being checked...'},{t:'Running ML fraud score (Isolation Forest)',d:'GPS trace ✓ · Platform activity ✓ · Zone density ✓ · Claim history ✓'},{t:'Final decision',d:''}];
+function runClaim(elig){document.getElementById('ca').style.display='none';document.getElementById('cf').style.display='block';const c=document.getElementById('csteps');c.innerHTML='';let idx=0;function next(){if(idx>=CSTEPS.length)return;const s=CSTEPS[idx];const isL=idx===CSTEPS.length-1;let det=s.d,dc='ok',dc2='✓';if(isL){det=elig?'Fraud score: 0.12 (Low Risk) · Auto-approved ✓ · ₹'+curPay+' payout initiated to '+U.upi:'No threshold exceeded at this time. Monitoring continues. You will be auto-notified when conditions change.';dc=elig?'ok':'fail';dc2=elig?'✓':'✗';}const d=document.createElement('div');d.className='cstep';d.innerHTML=`<div class="cdot ${dc}">${dc2}</div><div class="cbody"><div class="ctit">${s.t}</div><div class="cdet">${det}</div><div class="ctim">${new Date().toLocaleTimeString()}</div></div>`;c.appendChild(d);if(isL){const r=document.getElementById('cres');if(elig){r.innerHTML=`<div style="background:var(--gl);border:1.5px solid var(--g);border-radius:12px;padding:16px;margin-top:8px;text-align:center;"><div style="font-size:26px;margin-bottom:6px;">🎉</div><div style="font-weight:800;font-size:16px;color:var(--g);">₹${curPay} Approved!</div><div style="font-size:13px;color:var(--t2);margin-top:4px;">Crediting to ${U.upi} within 2 hours</div></div>`;setTimeout(()=>{document.getElementById('mo-amt').textContent='₹'+curPay;document.getElementById('mo-upi').textContent='Credited to '+U.upi;document.getElementById('mo-type').textContent=curEv+' Protection · Auto-approved · Fraud score: 0.12';document.getElementById('mo-pay').classList.add('on');toast('s','₹'+curPay+' Credited!','Payout transferred to your UPI','💰');if(U.claimed!==undefined){U.claimed+=curPay;U.claimCount=(U.claimCount||0)+1;U.totalPaid=(U.totalPaid||0)+curPay;}trigBreached=false;},800);}else{r.innerHTML=`<div style="background:var(--s2);border:1.5px solid var(--br);border-radius:12px;padding:16px;margin-top:8px;text-align:center;"><div style="font-size:24px;margin-bottom:6px;">🔍</div><div style="font-weight:700;">No payout triggered</div><div style="font-size:12px;color:var(--t2);margin-top:4px;">Auto-monitoring active. You will be notified the moment conditions change.</div></div>`;}return;}idx++;setTimeout(next,1100);}next();}
+
+function buildMyClaims(p){const u=U;const mine=CLMS.filter(c=>c.uid===u.id);p.innerHTML=`<div class="g3"><div class="stat"><div class="si">💰</div><div class="sl">Total paid out</div><div class="sv">₹${(u.totalPaid||0).toLocaleString()}</div><div class="sc" style="color:var(--g);">All auto-processed</div></div><div class="stat"><div class="si">📋</div><div class="sl">Total claims</div><div class="sv">${u.claimCount||0}</div><div class="sc" style="color:var(--g);">Zero paperwork</div></div><div class="stat"><div class="si">⚡</div><div class="sl">Avg payout time</div><div class="sv">~1.4h</div><div class="sc" style="color:var(--g);">Fully automated</div></div></div><div class="card"><div class="ch"><div class="ct">Claim History</div><div class="cs">All ML-verified</div></div><div style="overflow-x:auto;"><table class="tbl" style="min-width:580px;"><tr><th>ID</th><th>Trigger</th><th>Zone</th><th>Date</th><th>Payout</th><th>Fraud Score</th><th>Method</th><th>Status</th></tr>${mine.length?mine.map(c=>`<tr><td class="mono" style="font-size:11px;color:var(--t3);">${c.id}</td><td>${c.trigger}</td><td style="color:var(--t2);">${c.zone}</td><td style="color:var(--t2);">${c.date}</td><td style="font-weight:700;color:var(--g);">₹${c.payout}</td><td><span class="badge ${c.fraud<.3?'bg':c.fraud<.6?'ba':'br2'}">${c.fraud}</span></td><td><span class="badge ${c.auto?'bg':'ba'}">${c.auto?'Auto':'Manual'}</span></td><td><span class="badge ${c.status==='Paid'?'bg':c.status==='Review'?'ba':'br2'}">${c.status==='Paid'?'✓ Paid':c.status}</span></td></tr>`).join(''):`<tr><td colspan="8" style="text-align:center;color:var(--t3);padding:28px;">No claims yet. Claims are auto-initiated when disruptions hit your zone.</td></tr>`}</table></div></div>`;}
+
+// ADMIN
+function buildOverview(p){p.innerHTML=`<div class="g4"><div class="stat"><div class="si">👥</div><div class="sl">Active workers</div><div class="sv">2,847</div><div class="sc" style="color:var(--g);">↑ 12% this month</div></div><div class="stat"><div class="si">💰</div><div class="sl">Premiums this week</div><div class="sv">₹1.7L</div><div class="sc" style="color:var(--g);">ML-priced</div></div><div class="stat"><div class="si">📤</div><div class="sl">Payouts this week</div><div class="sv">₹89K</div><div class="sc" style="color:var(--t2);">Loss ratio: 52%</div></div><div class="stat"><div class="si">🔍</div><div class="sl">Fraud flagged</div><div class="sv">3</div><div class="sc" style="color:var(--r);">Pending review</div></div></div><div class="g2"><div class="card"><div class="ch"><div><div class="ct">AI Forecast — Next 7 Days</div><div class="cs">LSTM model · IMD forecast + historical data</div></div></div><div class="cb"><div style="background:var(--al);border:1.5px solid var(--a);border-radius:12px;padding:14px;margin-bottom:10px;"><div style="font-size:12px;color:var(--ad);font-weight:600;margin-bottom:3px;">⚠️ High disruption risk next week</div><div style="font-size:24px;font-weight:800;">₹1.2L – ₹1.8L</div><div style="font-size:12px;color:var(--ad);margin-top:2px;">Predicted range · Pre-reserve ₹2L</div></div><div style="font-size:13px;color:var(--t2);line-height:1.6;">Heavy monsoon Tue–Fri. Kukatpally and Ameerpet at high risk.</div></div></div><div class="card"><div class="ch"><div class="ct">Live Triggers</div></div><div class="cb" style="padding:12px 16px;"><div id="td"></div></div></div></div><div class="card"><div class="ch"><div class="ct">Recent Claims</div></div><div style="overflow-x:auto;"><table class="tbl" style="min-width:620px;"><tr><th>ID</th><th>Worker</th><th>Trigger</th><th>Date</th><th>Payout</th><th>Fraud</th><th>Status</th></tr>${CLMS.slice(0,5).map(c=>`<tr><td class="mono" style="font-size:11px;color:var(--t3);">${c.id}</td><td style="font-weight:600;">${c.user}</td><td>${c.trigger}</td><td style="color:var(--t2);">${c.date}</td><td style="font-weight:700;color:var(--g);">₹${c.payout}</td><td><span class="badge ${c.fraud<.3?'bg':c.fraud<.6?'ba':'br2'}">${c.fraud}</span></td><td><span class="badge ${c.status==='Paid'?'bg':c.status==='Review'?'ba':'br2'}">${c.status==='Paid'?'✓ Paid':c.status}</span></td></tr>`).join('')}</table></div></div>`;renderTrigs(document.getElementById('td'));}
+
+function buildWorkers(p){p.innerHTML=`<div class="card"><div class="ch"><div><div class="ct">All Registered Workers</div><div class="cs">${WRK.length} workers · Full management access</div></div><button class="btn btn-s btn-sm" onclick="toast('i','Exporting','CSV download started...','📄')">Export</button></div><div style="overflow-x:auto;"><table class="tbl" style="min-width:780px;"><tr><th>ID</th><th>Name</th><th>Zone</th><th>Plan</th><th>ML Premium</th><th>Risk</th><th>Claims</th><th>Paid Out</th><th>Status</th><th>Actions</th></tr>${WRK.map(w=>`<tr><td class="mono" style="font-size:11px;color:var(--t3);">${w.id}</td><td style="font-weight:600;">${w.name}</td><td style="color:var(--t2);">${w.zone}</td><td><span class="badge bgr">${w.plan}</span></td><td style="font-weight:600;color:var(--g);">₹${w.premium}/wk</td><td><span class="badge ${w.risk==='High'?'br2':w.risk==='Medium'?'ba':'bg'}">${w.risk}</span></td><td>${w.claims}</td><td style="color:var(--g);font-weight:600;">₹${w.payout.toLocaleString()}</td><td><span class="badge ${w.status==='Active'?'bg':'ba'}">${w.status}</span></td><td><div style="display:flex;gap:5px;"><button class="ab abb" onclick="toast('i','Profile','Viewing ${w.name}','👤')">View</button><button class="ab ${w.status==='Active'?'aba':'abg'}" id="wb-${w.id}" onclick="togW('${w.id}','${w.status}','${w.name}')">${w.status==='Active'?'Pause':'Activate'}</button><button class="ab abr" onclick="toast('e','Flagged','${w.name} flagged','🚨')">Flag</button></div></td></tr>`).join('')}</table></div></div>`;}
+function togW(id,st,n){const w=WRK.find(w=>w.id===id);if(w){w.status=w.status==='Active'?'Paused':'Active';const b=document.getElementById('wb-'+id);if(b){b.textContent=w.status==='Active'?'Pause':'Activate';b.className='ab '+(w.status==='Active'?'aba':'abg');}}toast(st==='Active'?'w':'s',n+' '+(st==='Active'?'paused':'activated'),'','');}
+
+function buildAllClms(p){p.innerHTML=`<div class="g3"><div class="stat"><div class="si">✅</div><div class="sl">Auto-approved</div><div class="sv">847</div><div class="sc" style="color:var(--g);">Score &lt;0.3</div></div><div class="stat"><div class="si">👁️</div><div class="sl">Manual review</div><div class="sv">12</div></div><div class="stat"><div class="si">🚫</div><div class="sl">Auto-rejected</div><div class="sv">3</div><div class="sc" style="color:var(--r);">Score &gt;0.6</div></div></div><div class="card"><div class="ch"><div class="ct">All Claims</div><button class="btn btn-s btn-sm" onclick="toast('i','Export','Claims report downloading...','📄')">Export</button></div><div style="overflow-x:auto;"><table class="tbl" style="min-width:750px;"><tr><th>ID</th><th>Worker</th><th>Trigger</th><th>Zone</th><th>Date</th><th>Payout</th><th>Fraud</th><th>Method</th><th>Status</th><th>Action</th></tr>${CLMS.map(c=>`<tr><td class="mono" style="font-size:11px;color:var(--t3);">${c.id}</td><td style="font-weight:600;">${c.user}</td><td>${c.trigger}</td><td style="color:var(--t2);">${c.zone}</td><td style="color:var(--t2);">${c.date}</td><td style="font-weight:700;color:var(--g);">₹${c.payout}</td><td><span class="badge ${c.fraud<.3?'bg':c.fraud<.6?'ba':'br2'}">${c.fraud}</span></td><td><span class="badge ${c.auto?'bg':'ba'}">${c.auto?'Auto':'Manual'}</span></td><td id="cs-${c.id}"><span class="badge ${c.status==='Paid'?'bg':c.status==='Review'?'ba':'br2'}">${c.status==='Paid'?'✓ Paid':c.status}</span></td><td id="ca-${c.id}">${c.status==='Review'?`<div style="display:flex;gap:4px;"><button class="ab abg" onclick="apC('${c.id}',${c.payout},'${c.user}')">Approve</button><button class="ab abr" onclick="reC('${c.id}')">Reject</button></div>`:'-'}</td></tr>`).join('')}</table></div></div>`;}
+function apC(id,pay,name){const c=CLMS.find(c=>c.id===id);if(c){c.status='Paid';c.auto=true;}document.getElementById('cs-'+id).innerHTML='<span class="badge bg">✓ Paid</span>';document.getElementById('ca-'+id).textContent='-';toast('s','Claim Approved','₹'+pay+' released for '+name,'✅');}
+function reC(id){const c=CLMS.find(c=>c.id===id);if(c)c.status='Rejected';document.getElementById('cs-'+id).innerHTML='<span class="badge br2">✗ Rejected</span>';document.getElementById('ca-'+id).textContent='-';toast('e','Rejected',id+' rejected and flagged','🚫');}
+
+function buildTriggers(p){p.innerHTML=`<div class="card"><div class="ch"><div><div class="ct">5-Trigger Automation Engine</div><div class="cs">Real APIs · Auto-polling every 15 min · Claims auto-initiated on threshold breach</div></div><div class="live-b"><div class="ldot"></div>Live</div></div><div class="cb"><div class="g2"><div class="wx"><div style="display:flex;justify-content:space-between;"><div><div style="font-size:11px;opacity:.6;text-transform:uppercase;margin-bottom:3px;">Hyderabad · Live</div><div class="wxt">${Math.round(TS.temp.val)}°C</div><div style="font-size:13px;opacity:.7;margin-top:3px;">${trigBreached?'⚠️ Disruption Active':'Monitoring · All APIs connected'}</div></div><div style="font-size:40px;">${trigBreached?'⛈️':'🌤️'}</div></div><div class="wxtiles"><div class="wxtile"><div class="wxtv">${Math.round(TS.rain.val)}mm</div><div class="wxtl">Rain/hr</div></div><div class="wxtile"><div class="wxtv">${Math.round(TS.aqi.val)}</div><div class="wxtl">AQI</div></div><div class="wxtile"><div class="wxtv">72%</div><div class="wxtl">Humidity</div></div></div><div style="font-size:11px;opacity:.45;margin-top:8px;">OpenWeatherMap · IMD · CPCB · Govt Alerts · NewsAPI</div></div><div><div style="font-weight:700;font-size:14px;margin-bottom:10px;">Threshold Status</div><div id="td"></div></div></div></div></div><div class="card"><div class="ch"><div><div class="ct">Simulate Triggers (Demo)</div><div class="cs">Push values above threshold to test full pipeline</div></div></div><div class="cb"><div class="g3">${[['🌧️','Heavy Rain','62mm/hr — rain threshold breached',`TS.rain.val=62;TS.rain.pct=177;trigBreached=true;curEv='Rain';curPay=350;toast('w','⚡ Rain Fired!','62mm/hr · Claims auto-initiated for zone','🌧️');`],['🌡️','Heat Wave','43°C — heat threshold breached',`TS.temp.val=43;TS.temp.pct=102;trigBreached=true;curEv='Heat';curPay=240;toast('w','⚡ Heat Fired!','43°C · IMD advisory confirmed','🌡️');`],['📵','City Bandh','Govt + NewsAPI confirmed',`TS.bandh.val=1;TS.bandh.pct=100;trigBreached=true;curEv='Bandh';curPay=500;toast('e','⚡ Bandh Detected!','847 claims batch-initiated','📵');`]].map(([ic,nm,d,fn])=>`<div style="background:var(--s2);border-radius:12px;padding:16px;border:1px solid var(--br);text-align:center;"><div style="font-size:28px;margin-bottom:7px;">${ic}</div><div style="font-weight:700;font-size:13px;margin-bottom:4px;">${nm}</div><div style="font-size:11px;color:var(--t2);margin-bottom:12px;">${d}</div><button class="ab aba" style="padding:7px 16px;border-radius:8px;font-size:12px;" onclick="${fn}renderTrigs(document.getElementById('td'))">Simulate</button></div>`).join('')}</div><div style="margin-top:10px;background:var(--gl);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--t2);">After simulating → workers see auto-alert on dashboard → send claim request → system verifies → payout in &lt;2 hours.</div></div></div>`;renderTrigs(document.getElementById('td'));}
+
+function buildFraud(p){const fq=[{n:'Suresh B.',av:'SB',bg:'#fef2f2',r:'GPS mismatch + 4 consecutive weeks',s:0.72,b:'br2'},{n:'Mohammed R.',av:'MR',bg:'#fffbeb',r:'Claim 40 min before trigger confirmed',s:0.41,b:'ba'},{n:'Priya P.',av:'PP',bg:'#fffbeb',r:'Platform anomaly during event window',s:0.38,b:'ba'}];p.innerHTML=`<div class="g3"><div class="stat"><div class="si">✅</div><div class="sl">Auto-approved</div><div class="sv">847</div><div class="sc" style="color:var(--g);">Score &lt;0.3</div></div><div class="stat"><div class="si">👁️</div><div class="sl">Manual review</div><div class="sv">12</div></div><div class="stat"><div class="si">🚫</div><div class="sl">Auto-rejected</div><div class="sv">3</div><div class="sc" style="color:var(--r);">Score &gt;0.6</div></div></div><div class="g2"><div class="card"><div class="ch"><div class="ct">Signal Weights</div><div class="cs">Isolation Forest + Random Forest</div></div><div class="cb">${[['📍','GPS Zone Match',30,'High'],['📊','Platform Activity',25,'High'],['⏰','Claim Timing',20,'Medium'],['🌐','Zone Density',15,'High'],['📈','Claim Frequency',10,'Medium']].map(([ic,nm,w,t])=>`<div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:13px;font-weight:600;">${ic} ${nm}</span><div style="display:flex;gap:6px;"><span class="badge ${t==='High'?'br2':'ba'}">${t}</span><span style="font-size:12px;font-weight:700;color:var(--g);">${w}%</span></div></div><div style="background:var(--br);border-radius:4px;height:4px;overflow:hidden;"><div style="background:var(--gm);height:100%;width:${w*3.3}%;border-radius:4px;"></div></div></div>`).join('')}<div style="background:var(--s2);border-radius:10px;padding:11px;font-size:12px;color:var(--t2);">Score &lt;0.3 Auto-approve · 0.3–0.6 Manual review · &gt;0.6 Auto-reject</div></div></div><div class="card"><div class="ch"><div class="ct">Flagged Accounts</div><div class="cs">3 need manual review</div></div><div class="cb">${fq.map((f,i)=>`<div class="fi-item" id="fi${i}"><div class="fav" style="background:${f.bg};">${f.av}</div><div style="flex:1;"><div style="font-weight:600;font-size:13px;">${f.n}</div><div style="font-size:11px;color:var(--t2);margin-top:2px;">${f.r}</div></div><div style="text-align:right;"><span class="badge ${f.b}" style="display:block;margin-bottom:5px;">${f.s}</span><div style="display:flex;gap:5px;"><button class="ab abg" onclick="fd(${i},'a','${f.n}')">Approve</button><button class="ab abr" onclick="fd(${i},'r','${f.n}')">Reject</button></div></div></div>`).join('')}</div></div></div>`;}
+function fd(i,a,n){const el=document.getElementById('fi'+i);if(el){el.style.opacity='.4';el.style.pointerEvents='none';}if(a==='a')toast('s',n+' Approved','Payout released','✅');else toast('e',n+' Rejected','Account flagged','🚫');}
+
+function buildZones(p){const zns=[['Kukatpally',87,'High','var(--r)','br2','47 claims · ₹18,200 · 8 floods in 2 years'],['Ameerpet',63,'Medium','var(--a)','ba','31 claims · ₹11,450'],['Secunderabad',58,'Medium','var(--a)','ba','24 claims · ₹8,800'],['Banjara Hills',28,'Low','var(--g)','bg','12 claims · ₹3,950 · Low risk'],['Kondapur',45,'Medium','var(--a)','ba','18 claims · ₹6,200']];p.innerHTML=`<div class="g2"><div class="card"><div class="ch"><div class="ct">Zone Risk Scores</div><div class="cs">ML model · IMD 2-year historical data</div></div><div class="cb">${zns.map(([z,s,t,c,b,d])=>`<div class="zone-bar"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:700;">${z}</span><div style="display:flex;align-items:center;gap:8px;"><span class="badge ${b}">${t}</span><span style="font-weight:800;font-size:15px;color:${c};">${s}/100</span></div></div><div style="font-size:12px;color:var(--t2);margin-top:2px;">${d}</div><div class="zbb"><div class="zbf" style="width:${s}%;background:${c};"></div></div></div>`).join('')}</div></div><div class="card"><div class="ch"><div class="ct">Premium Multipliers</div><div class="cs">Applied every Monday · Editable</div></div><div class="cb"><table class="tbl"><tr><th>Zone</th><th>Risk</th><th>Adj (₹)</th><th>Action</th></tr>${[['Kukatpally',87,'+₹8'],['Ameerpet',63,'+₹5'],['Secunderabad',58,'+₹4'],['Banjara Hills',28,'−₹2'],['Kondapur',45,'+₹0']].map(([z,s,a])=>`<tr><td style="font-weight:600;">${z}</td><td>${s}/100</td><td style="font-weight:600;color:${a.startsWith('-')?'var(--g)':'var(--r)'};">${a}</td><td><button class="ab abb" onclick="toast('s','Saved','${z} multiplier updated','✅')">Save</button></td></tr>`).join('')}</table></div></div></div>`;}
+
+// UTILS
+function closeModal(){document.getElementById('mo-pay').classList.remove('on');}
+function toast(type,title,msg,icon){const tc=document.getElementById('tc');const t=document.createElement('div');const cls={s:'',w:' tw',e:' te',i:' ti'}[type]||'';const bc={s:'var(--g)',w:'var(--a)',e:'var(--r)',i:'var(--b)'}[type]||'var(--g)';t.className='toast'+cls;t.innerHTML=`<div class="tic">${icon}</div><div><div class="tt">${title}</div><div class="tm">${msg}</div></div><div class="tprog" style="background:${bc};"></div>`;t.onclick=()=>{t.classList.add('off');setTimeout(()=>t.remove(),350);};tc.appendChild(t);setTimeout(()=>t.classList.add('on'),40);setTimeout(()=>{t.classList.add('off');setTimeout(()=>t.remove(),350);},5000);}
+</script>
+</body>
+</html>
